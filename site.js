@@ -1,12 +1,12 @@
 const projects = [
-  { slug: "automotive", title: "Automotive cut", category: "Automotive", filter: "short", drive: "1pnnFXzysh-OujFoidZW_kao45tsLjj_B" },
-  { slug: "studio", title: "Voidcut studio ad", category: "Motion", filter: "motion", drive: "1_HlXWXiHM7uS-ExASgQgjBIYg1soCW5I" },
-  { slug: "short-form", title: "Short-form edit", category: "Short form", filter: "short", drive: "1trTKFVBndTG2q99paJkQmXECF3wjHL4o" },
-  { slug: "podcast", title: "Podcast intro", category: "Podcast", filter: "podcast", drive: "1b_KeghOoJcoNe0IRFnVg92VfwPLozPCy" },
-  { slug: "long-form", title: "Long-form edit", category: "Long form", filter: "long", drive: "1jYbBhsGiAAvdYY1k_49v_MkpcuCHBHdw" },
-  { slug: "real-estate", title: "Property edit", category: "Real estate", filter: "short", drive: "1QxwBuJw3GCVHI7jkcE3oZvPZUzXmtsBP" },
-  { slug: "event", title: "Event recap", category: "Event", filter: "short", drive: "1AzjDbnH9O3sHPcqzSGCdl2UxDJoIuoaP" },
-  { slug: "music-video", title: "Music video", category: "Music video", filter: "long", drive: "1eJyivKVeVmpqwom0o5gaC1i7BlSHlj5m", external: true },
+  { slug: "automotive", title: "Automotive cut", category: "Automotive", filter: "short", format: "portrait", drive: "1pnnFXzysh-OujFoidZW_kao45tsLjj_B" },
+  { slug: "studio", title: "Voidcut studio ad", category: "Motion", filter: "motion", format: "portrait", drive: "1_HlXWXiHM7uS-ExASgQgjBIYg1soCW5I" },
+  { slug: "short-form", title: "Short-form edit", category: "Short form", filter: "short", format: "portrait", drive: "1trTKFVBndTG2q99paJkQmXECF3wjHL4o" },
+  { slug: "long-form", title: "Long-form edit", category: "Long form", filter: "long", format: "landscape", drive: "1jYbBhsGiAAvdYY1k_49v_MkpcuCHBHdw" },
+  { slug: "event", title: "Event recap", category: "Event", filter: "short", format: "landscape", drive: "1AzjDbnH9O3sHPcqzSGCdl2UxDJoIuoaP" },
+  { slug: "podcast", title: "Podcast intro", category: "Podcast", filter: "podcast", format: "portrait", drive: "1b_KeghOoJcoNe0IRFnVg92VfwPLozPCy" },
+  { slug: "real-estate", title: "Property edit", category: "Real estate", filter: "short", format: "portrait", drive: "1QxwBuJw3GCVHI7jkcE3oZvPZUzXmtsBP" },
+  { slug: "music-video", title: "Music video", category: "Music video", filter: "long", format: "embed", drive: "1eJyivKVeVmpqwom0o5gaC1i7BlSHlj5m", external: true },
 ];
 
 const grid = document.querySelector("#work-grid");
@@ -32,10 +32,12 @@ function projectCard(project) {
   const article = document.createElement("article");
   article.className = "project";
   article.dataset.category = project.filter;
+  article.dataset.format = project.format;
   article.dataset.reveal = "";
+  const [posterWidth, posterHeight] = project.format === "portrait" ? [720, 1280] : [1280, 720];
   const artwork = project.external
     ? `<span class="media-fallback">${project.title}</span>`
-    : `<img src="assets/work/${project.slug}.webp" alt="" width="840" height="560" loading="lazy" decoding="async">
+    : `<img src="assets/work/${project.slug}.webp" alt="" width="${posterWidth}" height="${posterHeight}" loading="lazy" decoding="async">
        <video class="work-preview" data-source="assets/work/previews/${project.slug}.mp4" muted playsinline loop preload="none" aria-hidden="true" disablepictureinpicture></video>`;
   article.innerHTML = `
     <div class="work-image">
