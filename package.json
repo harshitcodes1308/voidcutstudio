@@ -1,0 +1,8 @@
+{
+  "name": "voidcut-studios",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "build": "mkdir -p dist && cp index.html site.css site.js dist/ && cp -R assets dist/"
+  }
+}
