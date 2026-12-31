@@ -286,26 +286,37 @@ html { scroll-behavior: smooth; }
 .services { padding-block: 112px; }
 .service-grid { grid-template-columns: 1fr 1.06fr; gap: clamp(40px, 7vw, 112px); align-items: start; }
 .service-intro h2 { margin-bottom: 28px; }
-.services-feature {
-  position: relative;
-  isolation: isolate;
-  display: block;
-  background: var(--ink-raised);
-  width: min(100%, 488px);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.services-feature img { aspect-ratio: 1.95; object-fit: cover; }
-.services-feature > span {
+.service-note { color: var(--soft); max-width: 304px; font-size: 18px; line-height: 28px; }
+.service-contact { margin-top: 16px; }
+.service-progress { display: none; }
+.service-list details { position: relative; }
+.service-list details[open] .index { color: var(--violet-light); }
+.service-list details[open]::before {
+  content: "";
   position: absolute;
-  inset: auto 0 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: linear-gradient(0deg, rgb(11 10 12 / 96%), transparent);
-  padding: 24px 16px 12px;
-  font-size: 14px;
-  min-height: 56px;
+  inset: 0 auto 0 -12px;
+  width: 2px;
+  background: var(--violet-light);
+  pointer-events: none;
+}
+@media (min-width: 801px) and (min-height: 680px) {
+  .service-intro { position: sticky; top: 112px; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .services { view-timeline: --services-scroll block; }
+    .service-progress { display: block; width: 128px; height: 2px; margin-top: 28px; background: var(--ink-line); }
+    .service-progress span {
+      display: block;
+      height: 100%;
+      background: var(--violet-light);
+      transform-origin: left;
+      animation: service-scroll linear both;
+      animation-timeline: --services-scroll;
+      animation-range: entry 100% exit 75%;
+    }
+    @keyframes service-scroll { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
 }
 .service-list summary { grid-template-columns: 36px 1fr 24px; gap: 12px; padding: 24px 0; }
 .service-list h3 { font-family: var(--serif); font-size: clamp(28px, 3.8vw, 58px); line-height: .98; }
@@ -323,7 +334,6 @@ html { scroll-behavior: smooth; }
 
 @media (hover: hover) and (pointer: fine) {
   .preview-toggle:hover { color: var(--violet-ink); }
-  .services-feature:hover > span { color: var(--violet-light); }
 }
 
 @media (max-width: 800px) {
@@ -337,6 +347,7 @@ html { scroll-behavior: smooth; }
   .work-filters { margin-block: 4px 0; gap: 0 4px; }
   .work-filters button { padding-inline: 8px; }
   .work-image .play-mark { right: 8px; bottom: 8px; }
+  .service-intro h2 { margin-bottom: 16px; }
   .service-list details p { margin-left: 36px; margin-right: 16px; }
   .service-list summary { grid-template-columns: 24px 1fr 18px; padding-block: 20px; }
   .contact-inner { align-items: start; flex-direction: column; gap: 24px; }

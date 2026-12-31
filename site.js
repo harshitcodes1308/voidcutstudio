@@ -78,7 +78,6 @@ function filterWork(filter) {
 
 filters.forEach(button => button.addEventListener("click", () => filterWork(button.dataset.filter)));
 filterWork("all");
-document.querySelector("[data-work-filter]").addEventListener("click", event => filterWork(event.currentTarget.dataset.workFilter));
 
 function preparePreview(video) {
   video.muted = true;
